@@ -1,0 +1,24 @@
+# SudoFlame
+
+> SudoFlame, Türkçe bir Sudoku oyunu ve öğrenme sitesidir. Her gün herkes için aynı olan bir "Günün Sudokusu" tarayıcıda ücretsiz oynanır; Sudoku Öğren bölümü kuralları ve çözüm tekniklerini animasyonlu, adım adım derslerle anlatır. Android uygulaması yakında Google Play'de.
+
+## Oyna
+- [Günlük Sudoku](https://sudoflame.com/gunluk/): Her gün yeni bulmaca, üyeliksiz, tarayıcıda.
+
+## Sudoku Öğren
+- [Tüm dersler](https://sudoflame.com/sudoku-ogren/)
+- [Sudoku nasıl oynanır?](https://sudoflame.com/sudoku-ogren/sudoku-nasil-oynanir.html): Kurallar ve başlangıç.
+- [Tek aday](https://sudoflame.com/sudoku-ogren/tek-aday.html)
+- [Gizli tekli](https://sudoflame.com/sudoku-ogren/gizli-tekli.html)
+- [Aday notları](https://sudoflame.com/sudoku-ogren/aday-notlari.html)
+- [Açık çift](https://sudoflame.com/sudoku-ogren/acik-cift.html)
+- [Gizli çift](https://sudoflame.com/sudoku-ogren/gizli-cift.html)
+- [İşaret eden çift](https://sudoflame.com/sudoku-ogren/isaret-eden-cift.html)
+- [X-Wing](https://sudoflame.com/sudoku-ogren/x-wing.html)
+- [Başlangıç ipuçları](https://sudoflame.com/sudoku-ogren/baslangic-ipuclari.html)
+- [Sudoku'nun tarihi](https://sudoflame.com/sudoku-ogren/sudoku-tarihi.html)
+- [Sık sorulan sorular](https://sudoflame.com/sudoku-ogren/sss.html)
+
+## Diğer
+- [Gizlilik politikası](https://sudoflame.com/privacy.html)
+- İletişim: info [at] sudoflame.com

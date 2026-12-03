@@ -1,0 +1,2 @@
+# SudoFlame ads.txt (Google AdSense)
+google.com, pub-8837437928773538, DIRECT, f08c47fec0942fa0

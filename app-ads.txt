@@ -1,0 +1,2 @@
+# SudoFlame app-ads.txt (Google AdMob)
+google.com, pub-8837437928773538, DIRECT, f08c47fec0942fa0
