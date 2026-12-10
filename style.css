@@ -153,3 +153,64 @@ figure.demo figcaption{text-align:center;min-height:4.8em;max-width:560px;margin
 .ad-slot{margin:32px 0;min-height:100px;text-align:center}
 .ad-slot>span{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .ad-slot[hidden]{display:none}
+/* sudoku oyna: mod seçici, küçük tahtalar */
+.sf-modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.sf-modes a,.sf-modes button{font:inherit;font-size:.92rem;font-weight:800;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.sf-modes a:hover,.sf-modes button:hover{border-color:var(--accent)}
+.sf-modes [aria-pressed=true],.sf-modes [aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sf-newrow{display:flex;justify-content:center;margin:14px 0 0}
+.sf-n4 .sf-cell,.sf-n6 .sf-cell{border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);font-size:clamp(1.7rem,9vw,2.6rem)}
+.sf-n4 .sf-cell.br,.sf-n6 .sf-cell.br{border-right:2.5px solid var(--gridb)}
+.sf-n4 .sf-cell.bb,.sf-n6 .sf-cell.bb{border-bottom:2.5px solid var(--gridb)}
+.sf-n4 .sf-cell.lc,.sf-n6 .sf-cell.lc{border-right:0}
+.sf-n4 .sf-cell.lr,.sf-n6 .sf-cell.lr{border-bottom:0}
+.sf-n4 .sf-cell .nt i,.sf-n6 .sf-cell .nt i{font-size:clamp(.7rem,3.4vw,1rem)}
+.sf-n4 .sf-pad,.sf-n6 .sf-pad{max-width:360px;margin:0 auto}
+@media (max-width:640px){.top span.hide-s{display:none}}
+.fnav{display:block;margin-bottom:10px;line-height:2}
+table.lv{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem;background:var(--card);border-radius:16px;overflow:hidden}
+table.lv th,table.lv td{border-bottom:2px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.lv th{background:var(--hl)}
+/* sudoku çözücü */
+.cz-board{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;max-width:480px;margin:16px auto;border:2.5px solid var(--gridb);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.cz-board input{all:unset;box-sizing:border-box;width:100%;height:100%;text-align:center;font-size:clamp(1.05rem,5.4vw,1.7rem);font-weight:800;color:var(--fg);border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);min-width:0;caret-color:var(--accent)}
+.cz-board input:nth-child(9n){border-right:0}.cz-board input:nth-child(n+73){border-bottom:0}
+.cz-board input.br{border-right:2.5px solid var(--gridb)}.cz-board input.bb{border-bottom:2.5px solid var(--gridb)}
+.cz-board input:focus{background:var(--sel)}
+.cz-board input.s{color:var(--accent)}.cz-board input.h{background:var(--okbg);color:var(--ok)}.cz-board input.bad{background:var(--badbg);color:var(--bad)}
+.cz-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cz-msg{text-align:center;min-height:1.6em;font-weight:700;margin:12px 0}
+.cz-msg.ok{color:var(--ok)}.cz-msg.err{color:var(--bad)}
+/* yazdırılabilir sudoku */
+.pr-ctl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px 0}
+.pr-ctl label{font-weight:800}
+.pr-ctl select{font:inherit;font-weight:700;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+.pr-sheet{background:#fff;color:#000;border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:18px}
+.pr-sheet.c1{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.pr-sheet.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-item h3{margin:0 0 6px;font-size:.95rem;color:#000}
+.pr-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;border:2.5px solid #000}
+.pr-grid span{display:flex;align-items:center;justify-content:center;border-right:1px solid #999;border-bottom:1px solid #999;font-weight:700;font-size:clamp(.7rem,2.6vw,1.3rem);color:#000}
+.pr-grid span:nth-child(9n){border-right:0}.pr-grid span:nth-child(n+73){border-bottom:0}
+.pr-grid span:nth-child(9n+3),.pr-grid span:nth-child(9n+6){border-right:2px solid #000}
+.pr-grid span:nth-child(n+19):nth-child(-n+27),.pr-grid span:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #000}
+.pr-sol{display:none}
+.pr-sol .pr-grid span{font-weight:500;font-size:.62rem}
+.pr-head{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ body>*:not(main),main>*:not(#yazdir),#yazdir>*:not(.pr-print){display:none!important}
+ main{padding:0;max-width:none}
+ .pr-head{display:block;text-align:center;font:700 11pt Nunito,sans-serif;margin-bottom:6mm;color:#000}
+ .pr-sheet{border:0;padding:0;border-radius:0;gap:9mm}
+ .pr-sheet.c1 .pr-item{width:150mm;margin:0 auto}
+ .pr-grid span{font-size:16pt}.pr-sheet.c2 .pr-grid span{font-size:12pt}
+ .pr-sheet.c6{grid-template-columns:repeat(2,74mm);justify-content:center;gap:5mm 14mm}
+ .pr-sheet.c6 .pr-grid span{font-size:11pt}
+ .pr-item{break-inside:avoid}
+ .pr-sol{display:block;break-before:page}
+ .pr-sol .pr-sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html,body{width:auto}.pr-print{width:186mm}
+ .pr-sol .pr-grid span{font-size:8pt}
+ .top,footer,.ad-slot{display:none}
+}
