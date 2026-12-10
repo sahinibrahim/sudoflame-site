@@ -81,7 +81,8 @@
 
   function buildBoard() {
     boardEl.innerHTML = ''; padEl.innerHTML = ''; cells = []; padBtns = [];
-    boardEl.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
+    boardEl.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))';
+    boardEl.style.gridTemplateRows = 'repeat(' + n + ',minmax(0,1fr))';
     padEl.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
     root.classList.remove('sf-n4', 'sf-n6', 'sf-n9'); root.classList.add('sf-n' + n);
     for (var i = 0; i < n * n; i++) {
