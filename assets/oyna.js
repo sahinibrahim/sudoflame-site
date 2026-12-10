@@ -177,6 +177,8 @@
     s.w++; if (!S.h && (!s.best || S.t < s.best)) s.best = S.t;
     st[mode] = s; save('sf-play-stats', st);
     persist(); sel = -1; render(); showWin(true);
+    // konfeti yalnız data-konfeti olan oyunda (şimdilik çocuk sudokusu)
+    if (root.hasAttribute('data-konfeti') && window.SFKonfeti) window.SFKonfeti(boardEl);
   }
 
   function showWin(isNew) {
