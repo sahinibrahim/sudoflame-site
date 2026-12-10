@@ -1,9 +1,19 @@
 # SudoFlame
 
-> SudoFlame, Türkçe bir Sudoku oyunu ve öğrenme sitesidir. Her gün herkes için aynı olan bir "Günün Sudokusu" tarayıcıda ücretsiz oynanır; Sudoku Öğren bölümü kuralları ve çözüm tekniklerini animasyonlu, adım adım derslerle anlatır. Android uygulaması yakında Google Play'de.
+> SudoFlame, Türkçe bir Sudoku oyunu ve öğrenme sitesidir. Ücretsiz online sudoku (kolay, orta, zor, uzman), çocuklar için 4×4/6×6 sudoku, sudoku çözücü ve yazdırılabilir sudoku sunar. Her gün herkes için aynı olan bir "Günün Sudokusu" tarayıcıda ücretsiz oynanır; Sudoku Öğren bölümü kuralları ve çözüm tekniklerini animasyonlu, adım adım derslerle anlatır. Android uygulaması yakında Google Play'de.
 
 ## Oyna
+- [Sudoku Oyna](https://sudoflame.com/sudoku-oyna/): Ücretsiz, sınırsız online sudoku; kolay, orta, zor, uzman.
+- [Kolay sudoku](https://sudoflame.com/kolay-sudoku/)
+- [Orta sudoku](https://sudoflame.com/orta-sudoku/)
+- [Zor sudoku](https://sudoflame.com/zor-sudoku/)
+- [Uzman sudoku](https://sudoflame.com/uzman-sudoku/)
 - [Günlük Sudoku](https://sudoflame.com/gunluk/): Her gün yeni bulmaca, üyeliksiz, tarayıcıda.
+- [Çocuklar için sudoku](https://sudoflame.com/cocuklar-icin-sudoku/): 4×4 ve 6×6.
+
+## Araçlar
+- [Sudoku çözücü](https://sudoflame.com/sudoku-cozucu/): Bulmacayı gir, çöz ya da adım adım ipucu al.
+- [Yazdırılabilir sudoku](https://sudoflame.com/yazdirilabilir-sudoku/): A4 / PDF, çözümleriyle.
 
 ## Sudoku Öğren
 - [Tüm dersler](https://sudoflame.com/sudoku-ogren/)
