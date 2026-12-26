@@ -30,5 +30,7 @@
 - [Sık sorulan sorular](https://sudoflame.com/sudoku-ogren/sss.html)
 
 ## Diğer
+- [Hakkımızda](https://sudoflame.com/hakkimizda/)
+- [İletişim](https://sudoflame.com/iletisim/)
 - [Gizlilik politikası](https://sudoflame.com/privacy.html)
 - İletişim: info [at] sudoflame.com
