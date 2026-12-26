@@ -4,7 +4,8 @@
   var root = document.getElementById('daily');
   if (!root || !window.SudokuGen) return;
 
-  var MAX_BACK = 30; // kaç gün geriye gidilebilir
+  var MAX_BACK = 30; // oklarla kaç gün geriye gidilebilir
+  var FIRST_DAY = Math.floor(Date.UTC(2026, 0, 1) / 86400000); // bağlantıyla açılabilen en eski gün
   var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   var GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 
@@ -25,10 +26,11 @@
 
   var today = todayEpoch(), day = today, P, S, sel = -1, noteMode = false, timer = null, cells = [], padBtns = [];
 
-  // URL'de ?gun=YYYY-MM-DD varsa o güne git
+  // URL'de ?gun=YYYY-MM-DD varsa o güne git. Paylaşılan bağlantı eskise de aynı bulmacayı açar;
+  // +1 gün, saat dilimi bizden ileride olan birinin gönderdiği bağlantı içindir.
   (function () {
     var m = /[?&]gun=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
-    if (m) { var ep = Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000); if (ep <= today && ep >= today - MAX_BACK) day = ep; }
+    if (m) { var ep = Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000); if (ep <= today + 1 && ep >= FIRST_DAY) day = ep; }
   })();
 
   // ---- tahta ----
@@ -171,7 +173,7 @@
   function shareText() {
     return 'SudoFlame Günlük Sudoku ' + shortDate(day) + ' ' + P.difficulty.emoji + '\n✅ ' + fmtTime(S.t) +
       (S.m ? ' · ❌ ' + S.m : ' · hatasız') + (S.h ? ' · 💡 ' + S.h : '') + (day === today ? ' · 🔥 ' + streak() + ' gün' : '') +
-      '\nhttps://sudoflame.com/gunluk/';
+      '\nhttps://sudoflame.com/gunluk/?gun=' + dateOf(day).toISOString().slice(0, 10);
   }
 
   function showWin(fresh) {

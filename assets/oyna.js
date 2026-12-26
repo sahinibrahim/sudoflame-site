@@ -45,7 +45,26 @@
     if (h && root.querySelector('button[data-mode="' + h + '"]')) mode = h;
   })();
 
-  function key() { return 'sf-play-' + mode; }
+  // Paylaşılan bulmaca: ?bulmaca=zor-12345 (mod-tohum). Aynı tohum her zaman aynı bulmacayı verir.
+  // Ayrı bir anahtarda saklanır ki bağlantıyı açan kişinin yarım kalan kendi oyunu silinmesin.
+  var SLUG = { EASY: 'kolay', MEDIUM: 'orta', HARD: 'zor', EXPERT: 'uzman', K4: '4x4', K6: '6x6' };
+  var shared = 0; // oynanan paylaşılan bulmacanın tohumu, yoksa 0
+  (function () {
+    var q = /[?&]bulmaca=([a-z0-9]+)-(\d{1,10})(?=&|$)/.exec(location.search);
+    if (!q) return;
+    var md = Object.keys(SLUG).filter(function (k) { return SLUG[k] === q[1]; })[0], seed = +q[2];
+    if (!md || seed < 1 || seed > 2147483646) return;
+    if (md !== mode && !root.querySelector('button[data-mode="' + md + '"]')) return;
+    mode = md;
+    var own = load('sf-play-' + md);
+    if (!own || own.seed !== seed) shared = seed; // kendi oyunuysa kaldığı yerden sürer
+  })();
+  function leaveShared() {
+    shared = 0;
+    if (/[?&]bulmaca=/.test(location.search)) history.replaceState(null, '', location.pathname);
+  }
+
+  function key() { return 'sf-play-' + mode + (shared ? '-paylasilan' : ''); }
   function stats() { return load('sf-play-stats') || {}; }
 
   function buildBoard() {
@@ -78,7 +97,7 @@
     var m = MODES[mode];
     if (n !== m.n) { n = m.n; bd = boxDims(n); buildBoard(); }
     S = forceNew ? null : load(key());
-    if (!S || !S.seed || !S.v || S.v.length !== n * n) S = fresh(newSeed());
+    if (!S || !S.seed || !S.v || S.v.length !== n * n || (shared && S.seed !== shared)) S = fresh(shared || newSeed());
     P = makePuzzle(mode, S.seed);
     if (!S.v) { S.v = P.givens.slice(); S.notes = new Array(n * n).fill(0); }
     diffEl.textContent = m.emoji + ' ' + m.title;
@@ -195,7 +214,7 @@
   function shareText() {
     var m = MODES[mode];
     return 'SudoFlame ' + m.title + ' Sudoku ' + m.emoji + '\n✅ ' + fmtTime(S.t) + (S.m ? ' · ❌ ' + S.m : ' · hatasız') + (S.h ? ' · 💡 ' + S.h : '') +
-      '\n' + location.origin + location.pathname;
+      '\n' + location.origin + location.pathname + '?bulmaca=' + SLUG[mode] + '-' + S.seed;
   }
 
   function startTimer() {
@@ -210,14 +229,19 @@
 
   root.addEventListener('click', function (e) {
     var md = e.target.closest('button[data-mode]');
-    if (md && md.dataset.mode in MODES) { if (md.dataset.mode !== mode) { persist(); start(md.dataset.mode); } return; }
+    if (md && md.dataset.mode in MODES) { if (md.dataset.mode !== mode) { persist(); leaveShared(); start(md.dataset.mode); } return; }
     var a = e.target.closest('[data-act]'); if (!a) return;
     var act = a.dataset.act;
     if (act === 'note') { noteMode = !noteMode; render(); }
     else if (act === 'erase') erase();
     else if (act === 'undo') undo();
     else if (act === 'hint') hint();
-    else if (act === 'new') start(null, true);
+    else if (act === 'new') {
+      // paylaşılan bulmacadan çıkınca yarım kalan kendi oyununa dön, yoksa yeni bulmaca aç
+      var back = shared; leaveShared();
+      var own = back ? load(key()) : null;
+      start(null, !(own && !own.done));
+    }
     else if (act === 'reset') { S = fresh(S.seed); S.v = P.givens.slice(); S.notes = new Array(n * n).fill(0); persist(); winEl.hidden = true; render(); startTimer(); }
     else if (act === 'share') {
       var txt = shareText();
